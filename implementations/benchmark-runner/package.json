@@ -1,0 +1,11 @@
+{
+  "name": "grpc-ws-benchmark-runner",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "benchmark.js",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.11.1",
+    "@grpc/proto-loader": "^0.7.13",
+    "ws": "^8.18.0"
+  }
+}

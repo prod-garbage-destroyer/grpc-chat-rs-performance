@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+
+# Node / build
+node_modules/
+dist/
+
+# Media + production render outputs
+*.mp4
+*.wav
+audio-segments.json
+narration.txt
+narration-scenes.txt
+
+# Runtime captures
+artifacts/capture/
+
+# Keep data and benchmark JSON artifacts versioned

@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant Client
+    participant Server as Rust gRPC Server (Tokio)
+    
+    Client->>Server: Connect (HTTP/2)
+    Server-->>Client: Acknowledge
+    
+    note over Client,Server: Zero-Overhead Binary Streaming
+    
+    Client->>Server: ChatMessage (Protobuf Binary)
+    note right of Server: Lock-Free Channel Broadcast
+    Server->>Server: Route to Connected Peers
+    
+    Server->>Client: ChatMessage (Protobuf Binary)
+    Server->>Client: ChatMessage (Protobuf Binary)

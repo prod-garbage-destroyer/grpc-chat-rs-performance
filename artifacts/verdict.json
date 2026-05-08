@@ -1,0 +1,68 @@
+{
+  "experiment_slug": "grpc-chat-rs-performance",
+  "topic": "gRPC vs WebSockets (Rust vs Node.js)",
+  "targets": [
+    "nodejs-ws",
+    "rust-grpc"
+  ],
+  "experiment_type": "throughput",
+  "overall_framing": "Under this minimal-load test, the WebSocket baseline outperformed gRPC with SQLite persistence enabled.",
+  "category_winners": [
+    {
+      "category": "Throughput",
+      "winner": "nodejs-ws",
+      "evidence": "WS ~19833.9 msg/sec vs gRPC ~294.5 msg/sec",
+      "margin": "large"
+    },
+    {
+      "category": "Latency (p95)",
+      "winner": "nodejs-ws",
+      "evidence": "WS p95 ~4.7 ms vs gRPC p95 ~645.4 ms",
+      "margin": "large"
+    }
+  ],
+  "per_target": [
+    {
+      "name": "nodejs-ws",
+      "strengths": [
+        "Simple protocol",
+        "Low-latency in this test"
+      ],
+      "weaknesses": [
+        "Lacks typed schemas",
+        "Harder to evolve safely"
+      ],
+      "best_for": [
+        "Quick chat prototypes",
+        "Browser-first apps"
+      ],
+      "avoid_unless": []
+    },
+    {
+      "name": "rust-grpc",
+      "strengths": [
+        "Strong typing",
+        "HTTP/2 multiplexing"
+      ],
+      "weaknesses": [
+        "Higher latency with SQLite persistence",
+        "More setup complexity"
+      ],
+      "best_for": [
+        "Service-to-service messaging",
+        "Strict schema guarantees"
+      ],
+      "avoid_unless": []
+    }
+  ],
+  "confidence": "low",
+  "confidence_notes": "Single-run, minimal load. gRPC path includes SQLite persistence and auth.",
+  "caveats": [
+    "Single run only",
+    "gRPC uses auth + SQLite writes per message",
+    "Low concurrency and small sample size"
+  ],
+  "fairness_violations": [],
+  "failed_targets": [],
+  "verdict_valid": true
+}

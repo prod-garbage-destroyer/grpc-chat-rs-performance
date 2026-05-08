@@ -1,0 +1,174 @@
+{
+  "experiment_type": "throughput",
+  "benchmark_tool": "custom-runner",
+  "benchmark_tool_version": "1.0",
+  "warmup_runs": 1,
+  "measurement_runs": 1,
+  "load_profile": {
+    "concurrency": 1,
+    "duration_seconds": null,
+    "request_mix": "200 messages broadcast, ACK returned to sender"
+  },
+  "metrics": [
+    {
+      "name": "Throughput",
+      "unit": "msg/sec",
+      "lower_is_better": false,
+      "targets": [
+        {
+          "name": "nodejs-ws",
+          "run_values": [
+            19833.942301424893
+          ],
+          "mean": 19833.942301424893,
+          "median": 19833.942301424893,
+          "p50": 19833.942301424893,
+          "p95": 19833.942301424893,
+          "p99": 19833.942301424893,
+          "min": 19833.942301424893,
+          "max": 19833.942301424893,
+          "stddev": 0,
+          "error_rate_pct": 0,
+          "notes": "single run"
+        },
+        {
+          "name": "rust-grpc",
+          "run_values": [
+            294.5315505142168
+          ],
+          "mean": 294.5315505142168,
+          "median": 294.5315505142168,
+          "p50": 294.5315505142168,
+          "p95": 294.5315505142168,
+          "p99": 294.5315505142168,
+          "min": 294.5315505142168,
+          "max": 294.5315505142168,
+          "stddev": 0,
+          "error_rate_pct": 0,
+          "notes": "single run, includes sqlite persistence"
+        }
+      ]
+    },
+    {
+      "name": "Latency p50",
+      "unit": "ms",
+      "lower_is_better": true,
+      "targets": [
+        {
+          "name": "nodejs-ws",
+          "run_values": [
+            3.5819640001282096
+          ],
+          "mean": 3.5819640001282096,
+          "median": 3.5819640001282096,
+          "p50": 3.5819640001282096,
+          "p95": 3.5819640001282096,
+          "p99": 3.5819640001282096,
+          "min": 3.5819640001282096,
+          "max": 3.5819640001282096,
+          "stddev": 0,
+          "error_rate_pct": 0,
+          "notes": "single run"
+        },
+        {
+          "name": "rust-grpc",
+          "run_values": [
+            345.6537309996784
+          ],
+          "mean": 345.6537309996784,
+          "median": 345.6537309996784,
+          "p50": 345.6537309996784,
+          "p95": 345.6537309996784,
+          "p99": 345.6537309996784,
+          "min": 345.6537309996784,
+          "max": 345.6537309996784,
+          "stddev": 0,
+          "error_rate_pct": 0,
+          "notes": "single run"
+        }
+      ]
+    },
+    {
+      "name": "Latency p95",
+      "unit": "ms",
+      "lower_is_better": true,
+      "targets": [
+        {
+          "name": "nodejs-ws",
+          "run_values": [
+            4.7084659999236465
+          ],
+          "mean": 4.7084659999236465,
+          "median": 4.7084659999236465,
+          "p50": 4.7084659999236465,
+          "p95": 4.7084659999236465,
+          "p99": 4.7084659999236465,
+          "min": 4.7084659999236465,
+          "max": 4.7084659999236465,
+          "stddev": 0,
+          "error_rate_pct": 0,
+          "notes": "single run"
+        },
+        {
+          "name": "rust-grpc",
+          "run_values": [
+            645.4099329998717
+          ],
+          "mean": 645.4099329998717,
+          "median": 645.4099329998717,
+          "p50": 645.4099329998717,
+          "p95": 645.4099329998717,
+          "p99": 645.4099329998717,
+          "min": 645.4099329998717,
+          "max": 645.4099329998717,
+          "stddev": 0,
+          "error_rate_pct": 0,
+          "notes": "single run"
+        }
+      ]
+    },
+    {
+      "name": "Latency p99",
+      "unit": "ms",
+      "lower_is_better": true,
+      "targets": [
+        {
+          "name": "nodejs-ws",
+          "run_values": [
+            5.0097570000216365
+          ],
+          "mean": 5.0097570000216365,
+          "median": 5.0097570000216365,
+          "p50": 5.0097570000216365,
+          "p95": 5.0097570000216365,
+          "p99": 5.0097570000216365,
+          "min": 5.0097570000216365,
+          "max": 5.0097570000216365,
+          "stddev": 0,
+          "error_rate_pct": 0,
+          "notes": "single run"
+        },
+        {
+          "name": "rust-grpc",
+          "run_values": [
+            671.6254729996435
+          ],
+          "mean": 671.6254729996435,
+          "median": 671.6254729996435,
+          "p50": 671.6254729996435,
+          "p95": 671.6254729996435,
+          "p99": 671.6254729996435,
+          "min": 671.6254729996435,
+          "max": 671.6254729996435,
+          "stddev": 0,
+          "error_rate_pct": 0,
+          "notes": "single run"
+        }
+      ]
+    }
+  ],
+  "raw_logs": [
+    "artifacts/ws.json",
+    "artifacts/grpc.json"
+  ]
+}

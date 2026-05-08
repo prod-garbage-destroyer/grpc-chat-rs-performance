@@ -1,0 +1,40 @@
+topic: gRPC vs WebSockets (Rust vs Node.js)
+targets:
+  - name: rust-grpc
+    language: rust
+    protocol: grpc
+  - name: nodejs-ws
+    language: nodejs
+    protocol: websocket
+experiment_type: throughput
+app_spec:
+  description: Chat message broadcast server with acknowledgment.
+  behavior:
+    - Accept client connections.
+    - Receive message payloads from clients.
+    - Broadcast received message to all connected clients.
+    - Send an ACK back to the sender.
+  message_shape:
+    fields:
+      - id: string
+      - sender_id: string
+      - recipient_id: string
+      - content: string
+      - timestamp: int64
+      - type: int32
+benchmark_criteria:
+  warmup_runs: 1
+  measurement_runs: 3
+  load_profile:
+    concurrency: 10
+    duration_seconds: 15
+    request_mix: 10000 messages broadcast, ACK returned to sender
+metrics:
+  - throughput (messages/sec)
+  - p50 latency (ms)
+  - p95 latency (ms)
+  - p99 latency (ms)
+  - error rate (%)
+runtime:
+  container_runtime: podman
+  orchestration: podman-compose

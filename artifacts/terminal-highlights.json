@@ -1,0 +1,28 @@
+{
+  "highlights": [
+    {
+      "target": "rust-grpc",
+      "label": "Server start",
+      "command": "podman compose up -d rust-grpc",
+      "output": "gRPC Chat backend starting on 0.0.0.0:50051",
+      "category": "startup",
+      "why_it_matters": "Confirms service is live for benchmark runs."
+    },
+    {
+      "target": "nodejs-ws",
+      "label": "WS benchmark",
+      "command": "podman compose run --rm benchmark-ws",
+      "output": "ws.json saved with throughput + latency stats",
+      "category": "benchmark",
+      "why_it_matters": "Captures baseline WebSocket performance."
+    },
+    {
+      "target": "rust-grpc",
+      "label": "gRPC benchmark",
+      "command": "podman compose run --rm benchmark-grpc",
+      "output": "grpc.json saved with throughput + latency stats",
+      "category": "benchmark",
+      "why_it_matters": "Captures gRPC performance under auth + SQLite."
+    }
+  ]
+}

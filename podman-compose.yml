@@ -1,0 +1,63 @@
+version: "3.9"
+services:
+  nodejs-ws:
+    build:
+      context: ./implementations/nodejs-ws
+    ports:
+      - "8080:8080"
+    networks:
+      - bench
+  rust-grpc:
+    build:
+      context: ./implementations/rust-grpc
+      dockerfile: Dockerfile
+    volumes:
+      - ./artifacts/data:/app/data:Z
+    environment:
+      DATABASE_URL: "sqlite:/app/data/chat.db"
+    ports:
+      - "50051:50051"
+    networks:
+      - bench
+  benchmark-ws:
+    build:
+      context: ./implementations/benchmark-runner
+    depends_on:
+      - nodejs-ws
+    environment:
+      BENCH_MODE: ws
+      TARGET_HOST: nodejs-ws
+      TARGET_PORT: "8080"
+      CONCURRENCY: "1"
+      MESSAGE_COUNT: "200"
+      OUTPUT_PATH: /artifacts/ws.json
+      MAX_RUN_SECONDS: "120"
+    volumes:
+      - ./artifacts:/artifacts
+    networks:
+      - bench
+  benchmark-grpc:
+    build:
+      context: ./implementations/benchmark-runner
+    depends_on:
+      - rust-grpc
+    environment:
+      BENCH_MODE: grpc
+      TARGET_HOST: rust-grpc
+      TARGET_PORT: "50051"
+      CONCURRENCY: "1"
+      MESSAGE_COUNT: "200"
+      OUTPUT_PATH: /artifacts/grpc.json
+      GRPC_PROTO: /proto/chat.proto
+      GRPC_PACKAGE: chat
+      GRPC_SERVICE: Chat
+      MAX_RUN_SECONDS: "120"
+    volumes:
+      - ./artifacts:/artifacts
+      - ./proto:/proto:ro
+    networks:
+      - bench
+
+networks:
+  bench:
+    driver: bridge

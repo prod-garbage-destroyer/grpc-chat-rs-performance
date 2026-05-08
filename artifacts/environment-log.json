@@ -1,0 +1,28 @@
+{
+  "actions": [
+    {
+      "action": "podman_machine_start",
+      "detail": "podman-machine-default"
+    },
+    {
+      "action": "podman_compose_build",
+      "detail": "nodejs-ws, rust-grpc, benchmark-runner"
+    },
+    {
+      "action": "podman_compose_up",
+      "detail": "nodejs-ws, rust-grpc"
+    },
+    {
+      "action": "podman_compose_run",
+      "detail": "benchmark-ws"
+    },
+    {
+      "action": "podman_compose_run",
+      "detail": "benchmark-grpc"
+    },
+    {
+      "action": "podman_compose_down",
+      "detail": "cleanup"
+    }
+  ]
+}

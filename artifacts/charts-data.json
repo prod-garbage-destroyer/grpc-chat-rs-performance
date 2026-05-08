@@ -1,0 +1,35 @@
+{
+  "charts": [
+    {
+      "type": "bar",
+      "title": "Throughput (msg/sec)",
+      "x_label": null,
+      "y_label": "Messages/sec",
+      "lower_is_better": false,
+      "annotations": [
+        {
+          "target": "nodejs-ws",
+          "value": 19833.942301424893,
+          "label": "19833.9"
+        },
+        {
+          "target": "rust-grpc",
+          "value": 294.5315505142168,
+          "label": "294.5"
+        }
+      ],
+      "series": [
+        {
+          "target": "nodejs-ws",
+          "value": 19833.942301424893,
+          "color_hint": "amber"
+        },
+        {
+          "target": "rust-grpc",
+          "value": 294.5315505142168,
+          "color_hint": "cyan"
+        }
+      ]
+    }
+  ]
+}
